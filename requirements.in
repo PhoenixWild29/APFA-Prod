@@ -36,6 +36,9 @@ python-dotenv==1.2.2
 tenacity==8.2.3
 cachetools==7.1.6
 slowapi
+# Security floor: 1.11.0 fixes CVE-2026-155725, 1.11.2 also covers
+# CVE-2026-155940 and CVE-2026-156195. Pulled in by fastapi, which allows older.
+starlette>=1.11.2
 numpy>=2.4.6,<3.0
 prometheus-client==0.26.0
 PyJWT==2.13.0
