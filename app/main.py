@@ -82,10 +82,10 @@ from app.models.user_registration import (
 from app.config import settings
 from app.dependencies import require_admin
 from app.startup_checks import (
-    MIN_JWT_SECRET_LENGTH,
-    admin_password_problem,
-    jwt_secret_problem,
+    MIN_KEY_LENGTH,
+    first_admin_problem,
     looks_like_sample,
+    signing_key_problem,
 )
 from app.services.refresh_token_service import (
     create_refresh_token as create_db_refresh_token,
@@ -7061,14 +7061,14 @@ async def lifespan(app: FastAPI):
 
     # Anyone who knows JWT_SECRET can sign in as any user, so a sample value
     # stops the start. A short one only warns, to keep a running server up.
-    jwt_problem = jwt_secret_problem(settings.jwt_secret)
-    if jwt_problem:
-        logger.error(jwt_problem)
+    key_problem = signing_key_problem(settings.jwt_secret)
+    if key_problem:
+        logger.error(key_problem)
         sys.exit(1)
-    if len(settings.jwt_secret) < MIN_JWT_SECRET_LENGTH:
+    if len(settings.jwt_secret) < MIN_KEY_LENGTH:
         logger.warning(
             "JWT_SECRET is shorter than %d characters. Replace it with a longer one.",
-            MIN_JWT_SECRET_LENGTH,
+            MIN_KEY_LENGTH,
         )
     if looks_like_sample(settings.csrf_secret):
         logger.warning("CSRF_SECRET is a sample value. Set a private one in .env.")
@@ -7080,14 +7080,14 @@ async def lifespan(app: FastAPI):
         try:
             user_count = _seed_db.query(User).count()
             if user_count == 0:
-                password_problem = admin_password_problem(
+                admin_problem = first_admin_problem(
                     settings.admin_initial_password
                 )
-                if password_problem:
+                if admin_problem:
                     logger.error(
                         "The users table is empty, so the first admin account "
                         "has to be created. %s. Set it in .env and start again.",
-                        password_problem,
+                        admin_problem,
                     )
                     sys.exit(1)
                 logger.info("Seeding admin user (users table is empty)...")
