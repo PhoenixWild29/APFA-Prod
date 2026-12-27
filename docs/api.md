@@ -10,7 +10,7 @@ APFA uses JWT (JSON Web Tokens) for authentication. All protected endpoints requ
 POST /token
 Content-Type: application/x-www-form-urlencoded
 
-username=admin&password=admin123
+username=admin&password=<your-admin-password>
 ```
 
 **Response:**

@@ -51,6 +51,10 @@ class Settings(BaseSettings):
     pipeline_rate_limit_refill: float = 5.0  # tokens/sec (300/min steady state)
     pipeline_max_payload_mb: int = 10        # max ingest payload size
 
+    # Password for the admin account that is created when the users table is
+    # empty. Not read again after that. See app/startup_checks.py.
+    admin_initial_password: str = ""
+
     # JWT Authentication
     jwt_secret: str = "your-secret-key-change-in-production"
     jwt_algorithm: str = "HS256"
