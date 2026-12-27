@@ -20,6 +20,7 @@ Thank you for your interest in contributing to the AI-Powered Financial Advisor!
 2. **Copy environment config**:
    ```bash
    cp .env.example .env
+   # Set JWT_SECRET and ADMIN_INITIAL_PASSWORD in .env before the first start
    ```
 
 3. **Install dependencies**:

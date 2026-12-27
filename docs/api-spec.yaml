@@ -113,7 +113,7 @@ paths:
                 password:
                   type: string
                   format: password
-                  example: admin123
+                  example: <your-admin-password>
       responses:
         '200':
           description: Authentication successful

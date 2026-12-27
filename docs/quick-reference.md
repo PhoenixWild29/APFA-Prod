@@ -107,6 +107,8 @@ docker-compose logs apfa
 
 # Common issues:
 # - Missing .env file → Copy .env.example to .env
+# - JWT_SECRET empty or a sample → Set one from: openssl rand -hex 32
+# - ADMIN_INITIAL_PASSWORD missing on an empty database → Set it in .env
 # - Port already in use → Change port in docker-compose.yml
 # - Redis not ready → Wait 30 seconds and retry
 ```

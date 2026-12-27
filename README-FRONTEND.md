@@ -93,7 +93,7 @@ import { useLogin, useCurrentUser } from './api/useApi';
 
 // Login
 const { mutate: login, isLoading } = useLogin();
-login({ username: 'admin', password: 'admin123' });
+login({ username: 'admin', password: '<your-admin-password>' });
 
 // Get current user
 const { data: user } = useCurrentUser();

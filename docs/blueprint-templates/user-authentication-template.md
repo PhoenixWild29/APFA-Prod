@@ -39,7 +39,7 @@ def create_access_token(data: dict):
 fake_users_db = {
     "admin": {
         "username": "admin",
-        "hashed_password": pwd_context.hash("admin123"),
+        "hashed_password": pwd_context.hash("<your-admin-password>"),
         "disabled": False,
     }
 }

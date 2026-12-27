@@ -75,7 +75,8 @@ A production-ready AI-powered financial advisor system built with FastAPI, featu
 4. **Configure environment**:
    ```bash
    cp .env.example .env
-   # Edit .env with your configuration
+   # Edit .env with your configuration. JWT_SECRET is required, and so is
+   # ADMIN_INITIAL_PASSWORD the first time you start with an empty database.
    ```
 
 ## ⚙️ Configuration
@@ -93,7 +94,10 @@ AWS_REGION=us-east-1
 
 # Application Configuration
 API_KEY=your-api-key-here
-JWT_SECRET=your-jwt-secret-here
+# Create with: openssl rand -hex 32
+JWT_SECRET=
+# First start with an empty database only, 12 characters or more
+ADMIN_INITIAL_PASSWORD=
 DEBUG=false
 
 # Model Configuration
@@ -127,7 +131,7 @@ python -m pytest tests/ -v
    ```bash
    curl -X POST "http://localhost:8000/token" \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "username=admin&password=admin123"
+     -d "username=admin&password=<your-admin-password>"
    # Returns: {"access_token": "jwt_token_here", "token_type": "bearer"}
    ```
 
@@ -190,7 +194,7 @@ OAuth2 compatible token endpoint.
 ```json
 {
   "username": "admin",
-  "password": "admin123"
+  "password": "<your-admin-password>"
 }
 ```
 
