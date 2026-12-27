@@ -11,6 +11,16 @@ def test_stripe_signature_error_import():
     assert hasattr(stripe, "SignatureVerificationError")
 
 
+def test_stripe_uses_certifi_ca_list():
+    """Stripe must check certificates against certifi, not its own bundled list."""
+    import certifi
+    import stripe
+
+    import app.main  # noqa: F401
+
+    assert stripe.ca_bundle_path == certifi.where()
+
+
 def test_stripe_configured_guard():
     """_stripe_configured returns False when keys are empty."""
     from unittest.mock import patch
