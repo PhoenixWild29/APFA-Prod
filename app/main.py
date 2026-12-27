@@ -28,6 +28,7 @@ from typing import Optional
 # unchanged because the API is identical.
 import redis.asyncio as aioredis
 import boto3
+import certifi
 import faiss
 import numpy as np
 from aiohttp import ClientSession, TCPConnector
@@ -174,6 +175,10 @@ STRIPE_SECRET_KEY = settings.stripe_secret_key
 STRIPE_WEBHOOK_SECRET = settings.stripe_webhook_secret
 STRIPE_PRICE_PRO_MONTHLY = settings.stripe_price_pro_monthly
 STRIPE_PRICE_ENTERPRISE_MONTHLY = settings.stripe_price_enterprise_monthly
+
+# Stripe checks its calls against its own bundled CA list, which can lag behind
+# certifi (CVE-2026-144304). Use certifi's list so one update covers both.
+stripe.ca_bundle_path = certifi.where()
 
 # Initialize Stripe (no-op if key is empty — billing endpoints guard at call time)
 if STRIPE_SECRET_KEY:
